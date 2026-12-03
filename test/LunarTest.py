@@ -277,3 +277,12 @@ class LunarTest(unittest.TestCase):
 
     def test70(self):
         self.assertEqual("九一七年冬月十六", Solar.fromYmd(918, 1, 1).getLunar().toString())
+
+    def test71(self):
+        self.assertEqual("二〇五七年九月初一", Solar.fromYmd(2057, 9, 28).getLunar().toString())
+
+    def test72(self):
+        self.assertEqual("二〇五七年八月廿九", Solar.fromYmd(2057, 9, 27).getLunar().toString())
+
+    def test73(self):
+        self.assertEqual("2057-09-28", Lunar.fromYmd(2057, 9, 1).getSolar().toYmd())

@@ -595,6 +595,9 @@ class ShouXingUtil:
         f3 = 2436935
         if jd < f1 or jd >= f3:
             d = floor(ShouXingUtil.shuoHigh(floor((jd + pc - 2451551) / 29.5306) * ShouXingUtil.PI * 2) + 0.5)
+            # 2057年9月的朔紧贴北京时间零点（按当前△T为29日00:00:25），按香港天文台历表定于9月28日
+            if d == 21091:
+                d -= 1
         elif f1 <= jd < f2:
             for i in range(0, size, 2):
                 if jd + pc < ShouXingUtil.__SHUO_KB[i + 2]:
