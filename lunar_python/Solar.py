@@ -23,14 +23,15 @@ class Solar:
         if year == 1582 and month == 10:
             if 4 < day < 15:
                 raise Exception("wrong solar year %d month %d day %d" % (year, month, day))
-        elif day > SolarUtil.getDaysOfMonth(year, month):
-            raise Exception("wrong day %d" % day)
         if hour < 0 or hour > 23:
             raise Exception("wrong hour %d" % hour)
         if minute < 0 or minute > 59:
             raise Exception("wrong minute %d" % minute)
         if second < 0 or second > 59:
             raise Exception("wrong second %d" % second)
+        if 1582 != year or 10 != month:
+            if day > SolarUtil.getDaysOfMonth(year, month):
+                raise Exception("wrong day %d" % day)
         self.__year = year
         self.__month = month
         self.__day = day
