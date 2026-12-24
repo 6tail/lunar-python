@@ -112,7 +112,9 @@ class LunarTime:
         solar_ymd = self.__lunar.getSolar().toYmd()
         jie_qi = self.__lunar.getJieQiTable()
         asc = False
-        if jie_qi["冬至"] <= solar_ymd < jie_qi["夏至"]:
+        if jie_qi["冬至"].toYmd() <= solar_ymd < jie_qi["夏至"].toYmd():
+            asc = True
+        elif solar_ymd >= jie_qi["DONG_ZHI"].toYmd():
             asc = True
         start = 7 if asc else 3
         day_zhi = self.__lunar.getDayZhi()
