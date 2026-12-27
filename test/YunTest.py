@@ -56,3 +56,13 @@ class YunTest(unittest.TestCase):
         eight_char = lunar.getEightChar()
         yun = eight_char.getYun(0, 2)
         self.assertEqual("2020-03-21", yun.getStartSolar().toYmd(), "起运阳历")
+
+    def test7(self):
+        solar = Solar.fromYmdHms(2018, 6, 11, 9, 30, 0)
+        da_yun = solar.getLunar().getEightChar().getYun(0, 2).getDaYun()
+        self.assertEqual("", da_yun[0].getGanZhi())
+        self.assertEqual("", da_yun[0].getXun())
+        self.assertEqual("", da_yun[0].getXunKong())
+        self.assertEqual("丁巳", da_yun[1].getGanZhi())
+        self.assertEqual("甲寅", da_yun[1].getXun())
+        self.assertEqual("子丑", da_yun[1].getXunKong())

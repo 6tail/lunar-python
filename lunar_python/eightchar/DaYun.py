@@ -65,14 +65,14 @@ class DaYun:
         获取所在旬
         :return: 旬
         """
-        return LunarUtil.getXun(self.getGanZhi())
+        return '' if self.__index < 1 else LunarUtil.getXun(self.getGanZhi())
 
     def getXunKong(self):
         """
         获取旬空(空亡)
         :return: 旬空(空亡)
         """
-        return LunarUtil.getXunKong(self.getGanZhi())
+        return '' if self.__index < 1 else LunarUtil.getXunKong(self.getGanZhi())
 
     def getLiuNian(self, n=10):
         """

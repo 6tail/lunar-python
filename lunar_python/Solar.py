@@ -80,16 +80,8 @@ class Solar:
             hour += 1
         if hour > 23:
             hour -= 24
-            day += 1
-            # Handle month overflow
-            days_in_month = SolarUtil.getDaysOfMonth(year, month)
-            if day > days_in_month:
-                day -= days_in_month
-                month += 1
-                if month > 12:
-                    month = 1
-                    year += 1
-        return Solar(year, month, day, hour, minute, second)
+            return Solar.fromYmdHms(year, month, day, hour, minute, second).nextDay(1)
+        return Solar.fromYmdHms(year, month, day, hour, minute, second)
 
     @staticmethod
     def fromYmdHms(year, month, day, hour, minute, second):
