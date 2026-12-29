@@ -144,3 +144,13 @@ class EightCharTest(unittest.TestCase):
             actual.append(solar.toYmdHms())
         expected = ["1987-08-03 02:00:00"]
         self.assertListEqual(expected, actual)
+
+    def test20(self):
+        def convert(gan_zhi, sect):
+            parts = gan_zhi.split(' ')
+            return [solar.toYmdHms() for solar in Solar.fromBaZi(parts[0], parts[1], parts[2], parts[3], sect, 2000)]
+
+        self.assertListEqual(['2015-03-06 00:00:00'], convert('乙未 戊寅 辛巳 戊子', 2))
+        self.assertListEqual(['2015-05-06 03:00:00'], convert('乙未 庚辰 壬午 壬寅', 1))
+        self.assertListEqual(['2015-05-06 03:00:00'], convert('乙未 庚辰 壬午 壬寅', 2))
+        self.assertListEqual(['2015-05-06 04:00:00'], convert('乙未 辛巳 壬午 壬寅', 2))

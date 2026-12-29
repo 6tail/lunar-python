@@ -60,7 +60,10 @@ class SolarWeek:
         offset = Solar.fromYmd(self.__year, self.__month, 1).getWeek() - self.__start
         if offset < 0:
             offset += 7
-        return int(ceil((self.__day + offset) * 1.0 / 7))
+        day = self.__day
+        if 1582 == self.__year and 10 == self.__month and day >= 15:
+            day -= 10
+        return int(ceil((day + offset) * 1.0 / 7))
 
     def getIndexInYear(self):
         """
@@ -152,7 +155,8 @@ class SolarWeek:
                             week = SolarWeek.fromYmd(last_day.getYear(), last_day.getMonth(), last_day.getDay(), self.__start)
                             week_month = week.getMonth()
                         else:
-                            solar = Solar.fromYmd(week.getYear(), week.getMonth(), SolarUtil.getDaysOfMonth(week.getYear(), week.getMonth()))
+                            days = SolarUtil.getDaysOfMonth(week.getYear(), week.getMonth())
+                            solar = Solar.fromYmd(week.getYear(), week.getMonth(), 1).next(days - 1)
                             week = SolarWeek.fromYmd(solar.getYear(), solar.getMonth(), solar.getDay(), self.__start)
                     month = week_month
                 n -= 1 if plus else -1

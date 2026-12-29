@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import unittest
-from lunar_python import SolarWeek, Solar
+from lunar_python import SolarWeek, Solar, SolarMonth
 from lunar_python.util import SolarUtil
 
 
@@ -111,3 +111,14 @@ class WeekTest(unittest.TestCase):
         self.assertEqual(3, Solar.fromYmd(2021, 9, 15).getWeek())
         self.assertEqual(3, Solar.fromYmdHms(2021, 9, 15, 0, 0, 0).getWeek())
         self.assertEqual(3, Solar.fromYmdHms(2021, 9, 15, 23, 59, 59).getWeek())
+
+    def test24(self):
+        weeks = SolarMonth.fromYm(2022, 7).getWeeks(0)
+        last = weeks[-1]
+        self.assertEqual('2022.7.6', last.toString())
+        self.assertEqual('2022-07-31', ','.join(d.toYmd() for d in last.getDaysInMonth()))
+        self.assertEqual('2022-08-06', last.getDays()[6].toYmd())
+        for start in range(7):
+            w = SolarWeek.fromYmd(1582, 10, 31, start)
+            self.assertEqual(SolarUtil.getWeeksOfMonth(1582, 10, start), w.getIndex())
+            self.assertEqual(w.toString(), SolarWeek.fromYmd(1582, 11, 1, start).next(-1, True).toString())

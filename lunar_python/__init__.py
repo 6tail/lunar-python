@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-__version__ = '1.5.1'
+__version__ = '1.5.2'
 
 from .JieQi import JieQi
 from .NineStar import NineStar

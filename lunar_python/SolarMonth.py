@@ -56,12 +56,9 @@ class SolarMonth:
         """
         weeks = []
         week = SolarWeek.fromYmd(self.__year, self.__month, 1, start)
-        while True:
+        while week.getYear() == self.__year and week.getMonth() == self.__month:
             weeks.append(week)
-            week = week.next(1, False)
-            first_day = week.getFirstDay()
-            if first_day.getYear() > self.__year or first_day.getMonth() > self.__month:
-                break
+            week = week.next(1, True)
         return weeks
 
     def next(self, months):
