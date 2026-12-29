@@ -134,9 +134,8 @@ class SolarWeek:
             week = SolarWeek.fromYmd(solar.getYear(), solar.getMonth(), solar.getDay(), self.__start)
             month = self.__month
             plus = n > 0
-            days = 7 if plus else -7
             while 0 != n:
-                solar = solar.next(days)
+                solar = solar.next(7 if plus else -7)
                 week = SolarWeek.fromYmd(solar.getYear(), solar.getMonth(), solar.getDay(), self.__start)
                 week_month = week.getMonth()
                 if month != week_month:

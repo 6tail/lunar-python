@@ -122,3 +122,9 @@ class WeekTest(unittest.TestCase):
             w = SolarWeek.fromYmd(1582, 10, 31, start)
             self.assertEqual(SolarUtil.getWeeksOfMonth(1582, 10, start), w.getIndex())
             self.assertEqual(w.toString(), SolarWeek.fromYmd(1582, 11, 1, start).next(-1, True).toString())
+
+    def test25(self):
+        week = SolarWeek.fromYmd(2024, 3, 1, 1)
+        previous = week.next(-2, True)
+        self.assertEqual('2024.2.4', previous.toString())
+        self.assertEqual(week.next(-1, True).next(-1, True).toString(), previous.toString())
