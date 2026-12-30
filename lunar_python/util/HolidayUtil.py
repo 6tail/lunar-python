@@ -23,7 +23,7 @@ class HolidayUtil:
         return ("0" if n < 10 else "") + str(n)
 
     @staticmethod
-    def __buildHolidayForward(s):
+    def __buildHoliday(s):
         day = s[0:8]
         name = HolidayUtil.__NAMES_IN_USE[ord(s[8:9]) - HolidayUtil.__ZERO]
         work = ord(s[9:10]) == HolidayUtil.__ZERO
@@ -32,97 +32,52 @@ class HolidayUtil:
         return Holiday(day, name, work, target)
 
     @staticmethod
-    def __buildHolidayBackward(s):
-        size = len(s)
-        day = s[size - 18:size - 10]
-        name = HolidayUtil.__NAMES_IN_USE[ord(s[size - 10:size - 9]) - HolidayUtil.__ZERO]
-        work = ord(s[size - 9:size - 8]) == HolidayUtil.__ZERO
-        target = s[size - 8:]
-        from .. import Holiday
-        return Holiday(day, name, work, target)
-
-    @staticmethod
-    def __findForward(key):
-        start = HolidayUtil.__DATA_IN_USE.find(key)
-        if start < 0:
-            return None
-        right = HolidayUtil.__DATA_IN_USE[start:]
-        n = len(right) % HolidayUtil.__SIZE
-        if n > 0:
-            right = right[n:]
-        while not right.startswith(key) and len(right) >= HolidayUtil.__SIZE:
-            right = right[HolidayUtil.__SIZE:]
-        return right
-
-    @staticmethod
-    def __findBackward(key):
-        start = HolidayUtil.__DATA_IN_USE.rfind(key)
-        if start < 0:
-            return None
-        key_size = len(key)
-        left = HolidayUtil.__DATA_IN_USE[0:start + key_size]
-        size = len(left)
-        n = size % HolidayUtil.__SIZE
-        if n > 0:
-            left = left[0:size - n]
-        size = len(left)
-        while size - key_size != left.rfind(key) and size >= HolidayUtil.__SIZE:
-            left = left[0:size - HolidayUtil.__SIZE]
-            size = len(left)
-        return left
-
-    @staticmethod
-    def __findHolidaysForward(key):
+    def __findHolidays(key, by_target=False):
         arr = []
-        s = HolidayUtil.__findForward(key)
-        if s is None:
+        if not key:
             return arr
-        while s.startswith(key):
-            arr.append(HolidayUtil.__buildHolidayForward(s))
-            s = s[HolidayUtil.__SIZE:]
-        return arr
-
-    @staticmethod
-    def __findHolidaysBackward(key):
-        arr = []
-        s = HolidayUtil.__findBackward(key)
-        if s is None:
-            return arr
-        size = len(s)
-        key_size = len(key)
-
-        while size - key_size == s.rfind(key):
-            arr.append(HolidayUtil.__buildHolidayBackward(s))
-            s = s[0:size - HolidayUtil.__SIZE:]
-            size = len(s)
-        arr.reverse()
+        data = HolidayUtil.__DATA_IN_USE
+        size = HolidayUtil.__SIZE
+        # 同一节日的记录可能被其他节日隔开，只匹配每条记录开头的日期或末尾的关联节日。
+        offset = size - len(key) if by_target else 0
+        pos = data.find(key)
+        while pos >= 0:
+            if pos % size == offset:
+                start = pos - offset
+                arr.append(HolidayUtil.__buildHoliday(data[start:start + size]))
+                if not by_target and len(key) == 8:
+                    break
+            pos = data.find(key, pos + 1)
+        # fix 可能将往年的记录追加到末尾。
+        if len(arr) > 1:
+            arr.sort(key=lambda h: h.getDay())
         return arr
 
     @staticmethod
     def __getHoliday(year, month=0, day=0):
         y = str(year)
         if month == 0 or day == 0:
-            arr = HolidayUtil.__findHolidaysForward(y.replace("-", ""))
+            arr = HolidayUtil.__findHolidays(y.replace("-", ""))
         else:
-            arr = HolidayUtil.__findHolidaysForward(y + HolidayUtil.__padding(month) + HolidayUtil.__padding(day))
+            arr = HolidayUtil.__findHolidays(y + HolidayUtil.__padding(month) + HolidayUtil.__padding(day))
         return None if len(arr) < 1 else arr[0]
 
     @staticmethod
     def __getHolidays(year, month=0):
         y = str(year)
         if month == 0:
-            arr = HolidayUtil.__findHolidaysForward(y.replace("-", ""))
+            arr = HolidayUtil.__findHolidays(y.replace("-", ""))
         else:
-            arr = HolidayUtil.__findHolidaysForward(y + HolidayUtil.__padding(month))
+            arr = HolidayUtil.__findHolidays(y + HolidayUtil.__padding(month))
         return arr
 
     @staticmethod
     def __getHolidaysByTarget(year, month=0, day=0):
         y = str(year)
         if month == 0 or day == 0:
-            arr = HolidayUtil.__findHolidaysBackward(y.replace("-", ""))
+            arr = HolidayUtil.__findHolidays(y.replace("-", ""), by_target=True)
         else:
-            arr = HolidayUtil.__findHolidaysBackward(y + HolidayUtil.__padding(month) + HolidayUtil.__padding(day))
+            arr = HolidayUtil.__findHolidays(y + HolidayUtil.__padding(month) + HolidayUtil.__padding(day), by_target=True)
         return arr
 
     @staticmethod
