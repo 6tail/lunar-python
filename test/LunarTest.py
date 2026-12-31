@@ -277,3 +277,14 @@ class LunarTest(unittest.TestCase):
 
     def test70(self):
         self.assertEqual("九一七年冬月十六", Solar.fromYmd(918, 1, 1).getLunar().toString())
+
+    def testXiuAnimals(self):
+        # 二十八宿的动物
+        animals = {}
+        for i in range(28):
+            lunar = Solar.fromYmd(2020, 1, 1).next(i).getLunar()
+            animals[lunar.getXiu()] = lunar.getZheng() + lunar.getAnimal()
+        self.assertEqual("土雉", animals["胃"])
+        self.assertEqual("水貐", animals["壁"])
+        self.assertEqual("火猪", animals["室"])
+        self.assertEqual(28, len(set(animals.values())))
