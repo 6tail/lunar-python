@@ -1093,7 +1093,7 @@ class Lunar:
         for key in self.__jieQi:
             d = self.__jieQi[key]
             if d.getYear() == self.__solar.getYear() and d.getMonth() == self.__solar.getMonth() and d.getDay() == self.__solar.getDay():
-                return JieQi(self.__convertJieQi(key), self.__solar)
+                return JieQi(self.__convertJieQi(key), d)
         return None
 
     def getCurrentJie(self):
