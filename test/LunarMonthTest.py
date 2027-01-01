@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import unittest
-from lunar_python import LunarMonth
+from lunar_python import Lunar, LunarMonth, Solar
 
 
 class LunarMonthTest(unittest.TestCase):
@@ -34,3 +34,16 @@ class LunarMonthTest(unittest.TestCase):
         month = LunarMonth.fromYm(2022, 1)
         self.assertEqual(1, month.getIndex())
         self.assertEqual("壬寅", month.getGanZhi())
+
+    def test_new_moon_2057(self):
+        self.assertEqual(29, LunarMonth.fromYm(2057, 8).getDayCount())
+        self.assertEqual(30, LunarMonth.fromYm(2057, 9).getDayCount())
+        for m, d, lm, ld in [(9, 27, 8, 29), (9, 28, 9, 1), (10, 27, 9, 30), (10, 28, 10, 1)]:
+            solar = Solar.fromYmd(2057, m, d)
+            lunar = solar.getLunar()
+            self.assertEqual((lm, ld), (lunar.getMonth(), lunar.getDay()))
+            self.assertEqual(solar.toYmd(), Lunar.fromYmd(2057, lm, ld).getSolar().toYmd())
+
+    def test_new_moon_2097(self):
+        self.assertEqual(29, LunarMonth.fromYm(2097, 6).getDayCount())
+        self.assertEqual("2097-08-07", Lunar.fromYmd(2097, 7, 1).getSolar().toYmd())

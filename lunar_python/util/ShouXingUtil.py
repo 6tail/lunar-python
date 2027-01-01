@@ -595,6 +595,10 @@ class ShouXingUtil:
         f3 = 2436935
         if jd < f1 or jd >= f3:
             d = floor(ShouXingUtil.shuoHigh(floor((jd + pc - 2451551) / 29.5306) * ShouXingUtil.PI * 2) + 0.5)
+            # 此朔推算在北京时间 2057-09-29 零点后约 25 秒。按香港天文台历表，九月初一为 9 月 28 日。
+            # https://www.hko.gov.hk/en/gts/time/calendar/text/files/T2057e.txt
+            if d == 2472636 - Solar.J2000:
+                d -= 1
         elif f1 <= jd < f2:
             for i in range(0, size, 2):
                 if jd + pc < ShouXingUtil.__SHUO_KB[i + 2]:
