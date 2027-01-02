@@ -403,8 +403,10 @@ class ShouXingUtil:
                 if m > n2:
                     m = n2
             c = 0
-            for j in range(n1, m, 3):
-                c += ShouXingUtil.__XL0[j] * cos(ShouXingUtil.__XL0[j + 1] + t * ShouXingUtil.__XL0[j + 2])
+            end = n1 + ((m - n1 + 2) // 3) * 3
+            fields = iter(ShouXingUtil.__XL0[n1:end])
+            for amp, phase, rate in zip(fields, fields, fields):
+                c += amp * cos(phase + t * rate)
             v += c * tn
             tn *= t
         v /= ShouXingUtil.__XL0[0]
@@ -444,8 +446,11 @@ class ShouXingUtil:
             if m >= size:
                 m = size
             c = 0
-            for j in range(0, m, 6):
-                c += f[j] * cos(f[j + 1] + t * f[j + 2] + t2 * f[j + 3] + t3 * f[j + 4] + t4 * f[j + 5])
+            # Keep the final term whenever its first coefficient is before m.
+            end = min(size, ((m + 5) // 6) * 6)
+            fields = iter(f if end == size else f[:end])
+            for amp, phase, rate, q2, q3, q4 in zip(fields, fields, fields, fields, fields, fields):
+                c += amp * cos(phase + t * rate + t2 * q2 + t3 * q3 + t4 * q4)
             v += c * tn
             tn *= t
         v /= ShouXingUtil.SECOND_PER_RAD
