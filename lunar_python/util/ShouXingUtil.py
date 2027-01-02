@@ -528,7 +528,7 @@ class ShouXingUtil:
         t += (w - ShouXingUtil.msaLon(t, 3, 3)) / v
         v = ShouXingUtil.mv(t) - ShouXingUtil.ev(t)
         t += (w - ShouXingUtil.msaLon(t, 20, 10)) / v
-        t += (w - ShouXingUtil.msaLon(t, -1, 60)) / v
+        t += (w - ShouXingUtil.msaLon(t, -1, -1)) / v
         return t
 
     @staticmethod
