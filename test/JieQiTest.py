@@ -27,6 +27,18 @@ class JieQiTest(unittest.TestCase):
         lunar = Lunar.fromYmd(2025, 6, 1)
         self.assertEqual("2025-06-05 17:56:32", lunar.getJieQiTable()["芒种"].toYmdHms())
 
+    def test_current_jie_qi_before_jie(self):
+        lunar = Solar.fromYmd(2025, 6, 5).getLunar()
+        current = lunar.getCurrentJieQi()
+        self.assertEqual("芒种", current.getName())
+        self.assertEqual(lunar.getCurrentJie().getSolar().toYmdHms(), current.getSolar().toYmdHms())
+
+    def test_current_jie_qi_after_qi(self):
+        lunar = Solar.fromYmdHms(2021, 12, 21, 23, 59, 59).getLunar()
+        current = lunar.getCurrentJieQi()
+        self.assertEqual("冬至", current.getName())
+        self.assertEqual(lunar.getCurrentQi().getSolar().toYmdHms(), current.getSolar().toYmdHms())
+
     def test_setName_reset_jie_to_qi(self):
         """Test that setName properly resets state when changing from 节 to 气"""
         from lunar_python import JieQi
